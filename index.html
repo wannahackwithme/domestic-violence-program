@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Neutral browser tab title for privacy -->
+  <title>Maryland Local Guide & Community Resources</title>
+  <!-- Neutral inline SVG leaf/sun favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233B6E63'/%3E%3Ccircle cx='32' cy='24' r='9' fill='%23FDE68A'/%3E%3Cpath d='M32 52c11-4 17-12 17-22-9 2-15 7-17 15-2-8-8-13-17-15 0 10 6 18 17 22z' fill='%23E1ECE8'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F8F9F7',
+            charcoal: '#1F2933',
+            sage: {
+              50: '#F2F7F5',
+              100: '#E1ECE8',
+              200: '#C3DAD2',
+              300: '#9BC1B5',
+              600: '#3B6E63',
+              700: '#2E584F',
+              800: '#22423B',
+            },
+            coral: {
+              600: '#C24D3A',
+              700: '#A33E2E',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'system-ui', '-apple-system', 'sans-serif'],
+            ne: ['Noto Sans Devanagari', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    body {
+      background-color: #F8F9F7;
+      color: #1F2933;
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    }
+    /* Comfortable line-height & crisp Devanagari rendering when Nepali is active */
+    body.lang-ne {
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
+      line-height: 1.65;
+    }
+    body.lang-ne p,
+    body.lang-ne li,
+    body.lang-ne a,
+    body.lang-ne button {
+      line-height: 1.65;
+    }
+    /* Reserve space at bottom on mobile so sticky action bar never overlaps footer */
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 5rem;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sage-100 selection:text-sage-800">
+
+  <!-- =========================================================
+       NEUTRAL DECOY SCREEN (Maryland Weather)
+       Shown immediately on Quick Exit click or pressing Esc twice
+  ========================================================== -->
+  <div id="decoy-screen" class="hidden min-h-screen bg-slate-50 text-slate-800 flex flex-col">
+    <header class="bg-sky-800 text-white px-4 py-4 shadow-sm">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <div>
+            <h1 class="text-lg font-bold leading-tight">Maryland Weather &amp; Forecast</h1>
+            <p class="text-xs text-sky-200">Baltimore County • Towson • Parkville</p>
+          </div>
+        </div>
+        <span class="text-xs text-sky-100">Updated moments ago</span>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-6">
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="flex items-center gap-5">
+          <div class="w-16 h-16 rounded-2xl bg-sky-50 flex items-center justify-center text-sky-600">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500 font-medium">Baltimore County, MD</p>
+            <div class="text-4xl font-bold text-slate-900">46°F</div>
+            <p class="text-sm text-slate-600">Partly Cloudy • Feels like 43°F</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-4 text-sm border-t sm:border-t-0 sm:border-l border-slate-100 pt-4 sm:pt-0 sm:pl-6">
+          <div>
+            <p class="text-slate-400 text-xs uppercase tracking-wide">Humidity</p>
+            <p class="font-semibold text-slate-700">58%</p>
+          </div>
+          <div>
+            <p class="text-slate-400 text-xs uppercase tracking-wide">Wind</p>
+            <p class="font-semibold text-slate-700">NW 7 mph</p>
+          </div>
+          <div>
+            <p class="text-slate-400 text-xs uppercase tracking-wide">UV Index</p>
+            <p class="font-semibold text-slate-700">2 Low</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <h2 class="text-base font-semibold text-slate-900 mb-4">5-Day Local Outlook</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
+          <div class="rounded-xl bg-slate-50 p-3">
+            <p class="text-xs font-semibold text-slate-500">Today</p>
+            <p class="text-xl my-1">⛅</p>
+            <p class="text-sm font-bold text-slate-800">48° / 34°</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 p-3">
+            <p class="text-xs font-semibold text-slate-500">Fri</p>
+            <p class="text-xl my-1">☀️</p>
+            <p class="text-sm font-bold text-slate-800">51° / 35°</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 p-3">
+            <p class="text-xs font-semibold text-slate-500">Sat</p>
+            <p class="text-xl my-1">🌤️</p>
+            <p class="text-sm font-bold text-slate-800">49° / 36°</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 p-3">
+            <p class="text-xs font-semibold text-slate-500">Sun</p>
+            <p class="text-xl my-1">🌧️</p>
+            <p class="text-sm font-bold text-slate-800">44° / 32°</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 p-3 col-span-2 sm:col-span-1">
+            <p class="text-xs font-semibold text-slate-500">Mon</p>
+            <p class="text-xl my-1">☁️</p>
+            <p class="text-sm font-bold text-slate-800">42° / 30°</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="text-center pt-4">
+        <button
+          id="restore-btn"
+          type="button"
+          class="text-xs font-medium text-sky-700 hover:text-sky-900 underline underline-offset-2"
+        >
+          Return to preview
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       MAIN APP: ASHA MARYLAND / आशा मेरील्याण्ड
+  ========================================================== -->
+  <div id="main-app" class="min-h-screen flex flex-col">
+
+    <!-- 1. Thin, Calm Tech Safety Banner with Expandable Drawer -->
+    <div id="safety-banner" class="bg-sage-800 text-sage-50 text-xs sm:text-sm px-4 py-2">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <p class="flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0 text-sage-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <span data-i18n="safetyBannerText">Your browsing can be monitored. Stay safe.</span>
+        </p>
+        <button
+          id="safety-tips-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="safety-tips-drawer"
+          class="font-semibold underline underline-offset-2 hover:text-white whitespace-nowrap py-0.5"
+          data-i18n="safetyBannerBtn"
+        >
+          Private browsing tips
+        </button>
+      </div>
+
+      <!-- Discreet Expandable Drawer -->
+      <div id="safety-tips-drawer" class="hidden max-w-6xl mx-auto mt-2.5 pt-2.5 pb-1 border-t border-sage-700 text-sage-100">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs leading-relaxed">
+          <div>
+            <p class="font-semibold text-white mb-0.5" data-i18n="tip1Title">Use Private / Incognito Mode</p>
+            <p data-i18n="tip1Desc">Chrome: Ctrl+Shift+N (Cmd+Shift+N on Mac). Safari/iPhone: Tabs → Private.</p>
+          </div>
+          <div>
+            <p class="font-semibold text-white mb-0.5" data-i18n="tip2Title">Use a Safe Device</p>
+            <p data-i18n="tip2Desc">If your phone or computer is watched, consider using a library computer or a trusted friend's phone.</p>
+          </div>
+          <div>
+            <p class="font-semibold text-white mb-0.5" data-i18n="tip3Title">Double-Tap Escape</p>
+            <p data-i18n="tip3Desc">Press the Esc key twice anytime to switch immediately to a neutral Maryland Weather screen.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Sticky Calm Header -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-sage-200/70">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <!-- Brand Mark -->
+        <a href="#top" class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-sage-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-2.5 3-6 5.5-6 9.5a6 6 0 1012 0c0-4-3.5-6.5-6-9.5z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-bold text-charcoal text-base sm:text-lg leading-tight truncate" data-i18n="brandName">Asha Maryland</div>
+            <div class="text-[11px] sm:text-xs text-sage-700 font-medium truncate" data-i18n="brandSub">आशा मेरील्याण्ड • Baltimore County &amp; MD</div>
+          </div>
+        </a>
+
+        <!-- Right Controls: Language Toggle & Quick Exit -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            id="lang-toggle"
+            type="button"
+            class="min-h-[40px] px-3.5 py-2 rounded-xl border border-sage-200 bg-white hover:bg-sage-50 text-charcoal text-xs sm:text-sm font-semibold shadow-sm transition"
+            aria-label="Toggle language between English and Nepali"
+          >
+            नेपाली
+          </button>
+          <button
+            id="quick-exit-btn"
+            type="button"
+            class="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-coral-600 hover:bg-coral-700 text-white text-xs sm:text-sm font-bold shadow-sm transition focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-coral-600"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+            </svg>
+            <span data-i18n="quickExitBtn">Quick Exit</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- 3. Spacious, Calm Hero Section -->
+      <section class="max-w-6xl mx-auto px-4 pt-10 pb-12 sm:pt-16 sm:pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left: Warm Message -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-100 text-sage-800 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-sage-600"></span>
+              <span data-i18n="heroBadge">Free &amp; Confidential • Nepali Community Support</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal tracking-tight leading-tight" data-i18n="heroTitle">
+              You are not alone. Safe, confidential help is here.
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl" data-i18n="heroSubtitle">
+              A calm, trusted place to find domestic violence support, emergency shelter, legal guidance, and language-friendly resources across Baltimore County and Maryland.
+            </p>
+          </div>
+
+          <!-- Right: Immediate 24/7 Help Box -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-white border border-sage-200 shadow-sm p-6 sm:p-7 space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h2 class="text-lg font-bold text-charcoal" data-i18n="helpBoxTitle">Need Help Right Now?</h2>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="helpBoxSub">24/7 free &amp; confidential support</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-sage-100 text-sage-800 text-[11px] font-semibold whitespace-nowrap">24/7</span>
+              </div>
+
+              <!-- Tap-to-Call -->
+              <a
+                href="tel:4108286390"
+                class="w-full rounded-2xl bg-sage-600 hover:bg-sage-700 text-white px-4 py-3.5 flex items-center justify-between gap-3 transition shadow-sm"
+              >
+                <div>
+                  <p class="text-xs text-sage-100 font-medium" data-i18n="bcIpvLabel">Baltimore County IPV Helpline</p>
+                  <p class="text-base sm:text-lg font-bold tracking-tight">410-828-6390</p>
+                </div>
+                <span class="px-3 py-1 rounded-xl bg-white/15 text-xs font-semibold" data-i18n="callBtn">Call</span>
+              </a>
+
+              <!-- Tap-to-Text -->
+              <a
+                href="sms:4104985956?body=HELP"
+                class="w-full rounded-2xl bg-sage-50 border border-sage-200 hover:bg-sage-100 text-charcoal px-4 py-3 flex items-center justify-between gap-3 transition"
+              >
+                <div>
+                  <p class="text-xs text-slate-600 font-medium" data-i18n="silentTextLabel">TurnAround 24/7 Silent Text</p>
+                  <p class="text-sm sm:text-base font-bold text-sage-800">410-498-5956</p>
+                </div>
+                <span class="px-3 py-1 rounded-xl bg-white border border-sage-200 text-sage-800 text-xs font-semibold" data-i18n="textBtn">Text</span>
+              </a>
+
+              <!-- 24/7 Online Chat -->
+              <a
+                href="https://www.thehotline.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full rounded-2xl bg-white border border-sage-200 hover:bg-sage-50 text-charcoal px-4 py-2.5 flex items-center justify-between gap-3 transition text-xs sm:text-sm"
+              >
+                <span class="font-medium text-slate-700" data-i18n="chatLabel">Prefer to chat online? (thehotline.org)</span>
+                <span class="font-semibold text-sage-700 whitespace-nowrap" data-i18n="chatBtn">Chat →</span>
+              </a>
+
+              <!-- 911 Note -->
+              <p class="text-xs text-slate-500 text-center pt-1" data-i18n="danger911">
+                In immediate physical danger? Call or text <strong class="text-charcoal">911</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Clean Filterable Resource Directory -->
+      <section id="directory" class="bg-white/60 border-y border-sage-200/70 py-14 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 space-y-8">
+          <div class="max-w-2xl">
+            <h2 class="text-2xl sm:text-3xl font-bold text-charcoal" data-i18n="dirTitle">Resource Directory</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-1.5" data-i18n="dirSub">
+              Trusted domestic violence, shelter, legal, and Nepali/API community services in Baltimore County and Maryland.
+            </p>
+          </div>
+
+          <!-- Simple Search + Area Dropdown + Service Dropdown -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-6 relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+              <input
+                id="search-input"
+                type="search"
+                class="w-full min-h-[46px] pl-10 pr-4 py-2.5 rounded-xl border border-sage-200 bg-white text-sm text-charcoal placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sage-600/30 focus:border-sage-600"
+                placeholder="Search by name, city, or service..."
+                data-i18n-placeholder="searchPlaceholder"
+              />
+            </div>
+
+            <div class="md:col-span-3">
+              <label for="area-select" class="sr-only" data-i18n="filterAreaLabel">Area</label>
+              <select
+                id="area-select"
+                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-sage-200 bg-white text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage-600/30 focus:border-sage-600"
+              ></select>
+            </div>
+
+            <div class="md:col-span-3">
+              <label for="service-select" class="sr-only" data-i18n="filterServiceLabel">Service</label>
+              <select
+                id="service-select"
+                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-sage-200 bg-white text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage-600/30 focus:border-sage-600"
+              ></select>
+            </div>
+          </div>
+
+          <!-- Clean Grid of Resource Cards -->
+          <div id="resource-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+      </section>
+
+      <!-- 5. Free Nepali ↔ English Translation Tools -->
+      <section id="translation-tools" class="max-w-6xl mx-auto px-4 pt-14 sm:pt-16 pb-2 space-y-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-semibold mb-3">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span data-i18n="transFreeBadge">100% Free to Use — No Account Needed</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-charcoal" data-i18n="transTitle">Free Nepali ↔ English Translation Tools</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1.5" data-i18n="transSub">
+            These translation services are completely free for everyone. Use them to translate messages, letters, forms, or websites between Nepali and English.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Google Translate -->
+          <article class="rounded-2xl bg-white border border-sage-200/80 shadow-sm p-6 flex flex-col justify-between gap-4 hover:border-sage-600/40 transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-sage-700" data-i18n="transGoogleTag">Text • Voice • Camera</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-[11px] font-semibold" data-i18n="freePill">100% Free</span>
+              </div>
+              <h3 class="text-lg font-bold text-charcoal">Google Translate</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="transGoogleDesc">
+                Pre-set from Nepali to English. Translate typed text, spoken words, or documents for free in your browser.
+              </p>
+            </div>
+            <a
+              href="https://translate.google.com/?sl=ne&tl=en"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold transition"
+            >
+              <span data-i18n="transGoogleBtn">Open Google Translate</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <!-- Microsoft Bing Translator -->
+          <article class="rounded-2xl bg-white border border-sage-200/80 shadow-sm p-6 flex flex-col justify-between gap-4 hover:border-sage-600/40 transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-sage-700" data-i18n="transBingTag">Phrases • Letters</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-[11px] font-semibold" data-i18n="freePill">100% Free</span>
+              </div>
+              <h3 class="text-lg font-bold text-charcoal">Microsoft Bing Translator</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="transBingDesc">
+                A simple, free alternative pre-set from Nepali to English for quick phrases, emails, and everyday letters.
+              </p>
+            </div>
+            <a
+              href="https://www.bing.com/translator/?from=ne&to=en"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sage-50 border border-sage-200 hover:bg-sage-100 text-sage-800 text-sm font-semibold transition"
+            >
+              <span data-i18n="transBingBtn">Open Bing Translator</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <!-- Free Live Nepali Interpreter -->
+          <article class="rounded-2xl bg-sage-50 border border-sage-200/90 shadow-sm p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-sage-700" data-i18n="transInterpTag">Hotlines &amp; Courts</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-[11px] font-semibold" data-i18n="freePill">100% Free</span>
+              </div>
+              <h3 class="text-lg font-bold text-charcoal" data-i18n="transInterpTitle">Free Live Nepali Interpreter</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="transInterpDesc">
+                For sensitive legal or safety calls, you have the right to ask for a free live Nepali interpreter on 24/7 hotlines and in Maryland courts.
+              </p>
+            </div>
+            <a
+              href="tel:18007997233"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-sage-200 hover:bg-sage-100 text-sage-800 text-sm font-semibold transition"
+            >
+              <span data-i18n="transInterpBtn">Call Hotline: 1-800-799-7233</span>
+            </a>
+          </article>
+        </div>
+
+        <p class="text-xs text-slate-500 leading-relaxed" data-i18n="transPrivacyNote">
+          Privacy tip: Online translators are helpful for everyday text, but avoid pasting your full name, address, or passport number into any public website.
+        </p>
+      </section>
+
+      <!-- 6. Clean Bilingual "Know Your Rights" FAQ Accordion -->
+      <section id="rights-faq" class="max-w-4xl mx-auto px-4 py-14 sm:py-16 space-y-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-bold text-charcoal" data-i18n="faqTitle">Know Your Rights</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1.5" data-i18n="faqSub">
+            Clear, honest answers about immigration safety, confidentiality, police, and housing in Maryland.
+          </p>
+        </div>
+        <div id="faq-container" class="space-y-3"></div>
+      </section>
+    </main>
+
+    <!-- 7. Clean, Unobtrusive Community Trust Footer -->
+    <footer class="border-t border-sage-200/70 bg-cream py-8 px-4">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-500 text-center sm:text-left">
+        <p data-i18n="footerBrand">Asha Maryland / आशा मेरील्याण्ड — Free &amp; Confidential Community Support Hub</p>
+        <p class="font-medium text-slate-600" data-i18n="lastVerified">Last Verified: December 2026</p>
+      </div>
+    </footer>
+
+    <!-- 8. Mobile-Only Sticky Bottom Action Bar (< 768px) -->
+    <nav aria-label="Quick emergency actions" class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur border-t border-sage-200 shadow-lg px-3 py-2">
+      <div class="grid grid-cols-3 gap-2">
+        <a
+          href="tel:4108286390"
+          class="min-h-[48px] rounded-xl bg-sage-600 hover:bg-sage-700 text-white flex items-center justify-center gap-1.5 text-xs font-bold shadow-sm transition"
+        >
+          <span data-i18n="mobCall">Call 24/7</span>
+        </a>
+        <a
+          href="sms:4104985956?body=HELP"
+          class="min-h-[48px] rounded-xl bg-sage-50 border border-sage-200 hover:bg-sage-100 text-sage-800 flex items-center justify-center gap-1.5 text-xs font-bold transition"
+        >
+          <span data-i18n="mobText">Text / Chat</span>
+        </a>
+        <button
+          id="mobile-quick-exit-btn"
+          type="button"
+          class="min-h-[48px] rounded-xl bg-coral-600 hover:bg-coral-700 text-white flex items-center justify-center gap-1.5 text-xs font-bold shadow-sm transition"
+        >
+          <span data-i18n="quickExitBtn">Quick Exit</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION DATA & LOGIC
+  ========================================================== -->
+  <script>
+    const i18n = {
+      en: {
+        brandName: 'Asha Maryland',
+        brandSub: 'आशा मेरील्याण्ड • Baltimore County & MD',
+        quickExitBtn: 'Quick Exit',
+        safetyBannerText: 'Your browsing can be monitored. Stay safe.',
+        safetyBannerBtn: 'Private browsing tips',
+        tip1Title: 'Use Private / Incognito Mode',
+        tip1Desc: 'Chrome: Ctrl+Shift+N (Cmd+Shift+N on Mac). Safari/iPhone: Tabs → Private.',
+        tip2Title: 'Use a Safe Device',
+        tip2Desc: 'If your phone or computer is watched, consider using a library computer or a trusted friend’s phone.',
+        tip3Title: 'Double-Tap Escape',
+        tip3Desc: 'Press the Esc key twice anytime to switch immediately to a neutral Maryland Weather screen.',
+        heroBadge: 'Free & Confidential • Nepali Community Support',
+        heroTitle: 'You are not alone. Safe, confidential help is here.',
+        heroSubtitle: 'A calm, trusted place to find domestic violence support, emergency shelter, legal guidance, and language-friendly resources across Baltimore County and Maryland.',
+        helpBoxTitle: 'Need Help Right Now?',
+        helpBoxSub: '24/7 free & confidential support',
+        bcIpvLabel: 'Baltimore County IPV Helpline',
+        silentTextLabel: 'TurnAround 24/7 Silent Text',
+        callBtn: 'Call',
+        textBtn: 'Text',
+        chatLabel: 'Prefer to chat online? (thehotline.org)',
+        chatBtn: 'Chat →',
+        danger911: 'In immediate physical danger? Call or text <strong class="text-charcoal">911</strong>.',
+        dirTitle: 'Resource Directory',
+        dirSub: 'Trusted domestic violence, shelter, legal, and Nepali/API community services in Baltimore County and Maryland.',
+        searchPlaceholder: 'Search by name, city, or service...',
+        filterAreaLabel: 'Area',
+        filterServiceLabel: 'Service',
+        freeConfidential: 'Free & Confidential',
+        noResults: 'No matching resources found. Try clearing your search or selecting "All".',
+        transFreeBadge: '100% Free to Use — No Account Needed',
+        transTitle: 'Free Nepali ↔ English Translation Tools',
+        transSub: 'These translation services are completely free for everyone. Use them to translate messages, letters, forms, or websites between Nepali and English.',
+        freePill: '100% Free',
+        transGoogleTag: 'Text • Voice • Camera',
+        transGoogleDesc: 'Pre-set from Nepali to English. Translate typed text, spoken words, or documents for free in your browser.',
+        transGoogleBtn: 'Open Google Translate',
+        transBingTag: 'Phrases • Letters',
+        transBingDesc: 'A simple, free alternative pre-set from Nepali to English for quick phrases, emails, and everyday letters.',
+        transBingBtn: 'Open Bing Translator',
+        transInterpTag: 'Hotlines & Courts',
+        transInterpTitle: 'Free Live Nepali Interpreter',
+        transInterpDesc: 'For sensitive legal or safety calls, you have the right to ask for a free live Nepali interpreter on 24/7 hotlines and in Maryland courts.',
+        transInterpBtn: 'Call Hotline: 1-800-799-7233',
+        transPrivacyNote: 'Privacy tip: Online translators are helpful for everyday text, but avoid pasting your full name, address, or passport number into any public website.',
+        faqTitle: 'Know Your Rights',
+        faqSub: 'Clear, honest answers about immigration safety, confidentiality, police, and housing in Maryland.',
+        footerBrand: 'Asha Maryland / आशा मेरील्याण्ड — Free & Confidential Community Support Hub',
+        lastVerified: 'Last Verified: December 2026',
+        mobCall: 'Call 24/7',
+        mobText: 'Text / Chat',
+        areas: {
+          'All': 'All Areas',
+          'Baltimore County': 'Baltimore County',
+          'Baltimore City / Statewide': 'Baltimore City / Statewide',
+          'Nepali / API Specific': 'Nepali / API Specific',
+        },
+        services: {
+          'All': 'All Services',
+          'Hotline': 'Hotline',
+          'Shelter': 'Shelter',
+          'Legal / Immigration': 'Legal / Immigration',
+          'Community': 'Community',
+        },
+      },
+      ne: {
+        brandName: 'आशा मेरील्याण्ड',
+        brandSub: 'Asha Maryland • बाल्टिमोर काउन्टी र MD',
+        quickExitBtn: 'छिटो निस्कनुहोस्',
+        safetyBannerText: 'तपाईंको ब्राउजिङ निगरानी हुन सक्छ। सुरक्षित रहनुहोस्।',
+        safetyBannerBtn: 'गोप्य ब्राउजिङ सुझाव',
+        tip1Title: 'Private / Incognito मोड प्रयोग गर्नुहोस्',
+        tip1Desc: 'Chrome: Ctrl+Shift+N (Mac मा Cmd+Shift+N)। Safari/iPhone: Tabs → Private।',
+        tip2Title: 'सुरक्षित डिभाइस प्रयोग गर्नुहोस्',
+        tip2Desc: 'तपाईंको फोन वा कम्प्युटर निगरानीमा छ भने पुस्तकालयको कम्प्युटर वा विश्वासिलो साथीको फोन प्रयोग गर्नुहोस्।',
+        tip3Title: 'Esc दुई पटक थिच्नुहोस्',
+        tip3Desc: 'तुरुन्त सामान्य मौसमको स्क्रिनमा जान Esc कुञ्जी दुई पटक छिटो थिच्नुहोस्।',
+        heroBadge: 'निःशुल्क र गोप्य • नेपाली सामुदायिक सहयोग',
+        heroTitle: 'तपाईं एक्लै हुनुहुन्न। सुरक्षित र गोप्य सहयोग यहाँ छ।',
+        heroSubtitle: 'बाल्टिमोर काउन्टी र मेरील्याण्डमा घरेलु हिंसा सहयोग, आकस्मिक आश्रय, कानुनी परामर्श र भाषा-मैत्री स्रोतहरू खोज्ने शान्त र विश्वासिलो माध्यम।',
+        helpBoxTitle: 'अहिले नै सहयोग चाहियो?',
+        helpBoxSub: '२४/७ निःशुल्क र गोप्य सहयोग',
+        bcIpvLabel: 'बाल्टिमोर काउन्टी IPV हेल्पलाइन',
+        silentTextLabel: 'TurnAround २४/७ शान्त टेक्स्ट',
+        callBtn: 'कल',
+        textBtn: 'टेक्स्ट',
+        chatLabel: 'अनलाइन च्याट गर्न चाहनुहुन्छ? (thehotline.org)',
+        chatBtn: 'च्याट →',
+        danger911: 'तत्काल शारीरिक खतरामा हुनुहुन्छ भने <strong class="text-charcoal">911</strong> मा कल वा टेक्स्ट गर्नुहोस्।',
+        dirTitle: 'स्रोत निर्देशिका',
+        dirSub: 'बाल्टिमोर काउन्टी र मेरील्याण्डमा विश्वासिला घरेलु हिंसा, आश्रय, कानुनी र नेपाली/API सामुदायिक सेवाहरू।',
+        searchPlaceholder: 'नाम, शहर वा सेवा खोज्नुहोस्...',
+        filterAreaLabel: 'क्षेत्र',
+        filterServiceLabel: 'सेवा',
+        freeConfidential: 'निःशुल्क र गोप्य',
+        noResults: 'कुनै मिल्दो स्रोत फेला परेन। कृपया खोज खाली गर्नुहोस् वा "सबै" छान्नुहोस्।',
+        transFreeBadge: '१००% निःशुल्क — खाता (Account) आवश्यक छैन',
+        transTitle: 'निःशुल्क नेपाली ↔ अंग्रेजी अनुवाद उपकरणहरू',
+        transSub: 'यी अनुवाद सेवाहरू सबैका लागि पूर्ण रूपमा निःशुल्क छन्। सन्देश, चिठी, फारम वा वेबसाइटहरू नेपाली र अंग्रेजीमा अनुवाद गर्न प्रयोग गर्नुहोस्।',
+        freePill: '१००% निःशुल्क',
+        transGoogleTag: 'टेक्स्ट • आवाज • क्यामेरा',
+        transGoogleDesc: 'नेपालीबाट अंग्रेजीमा पहिले नै सेट गरिएको। ब्राउजरमै निःशुल्क लेख, आवाज वा कागजात अनुवाद गर्नुहोस्।',
+        transGoogleBtn: 'Google Translate खोल्नुहोस्',
+        transBingTag: 'वाक्यांश • चिठीहरू',
+        transBingDesc: 'इमेल, सामान्य चिठी र वाक्यांश अनुवाद गर्न नेपालीबाट अंग्रेजीमा सेट गरिएको सरल र निःशुल्क विकल्प।',
+        transBingBtn: 'Bing Translator खोल्नुहोस्',
+        transInterpTag: 'हटलाइन र अदालत',
+        transInterpTitle: 'निःशुल्क नेपाली दोभाषे (Interpreter)',
+        transInterpDesc: 'संवेदनशील कानुनी वा सुरक्षा कलहरूका लागि २४/७ हटलाइन र मेरील्याण्डका अदालतहरूमा निःशुल्क नेपाली दोभाषे माग्ने तपाईंको अधिकार छ।',
+        transInterpBtn: 'हटलाइन कल: 1-800-799-7233',
+        transPrivacyNote: 'गोपनीयता सुझाव: अनलाइन अनुवादकहरू सामान्य लेखका लागि उपयोगी छन्, तर आफ्नो पूरा नाम, ठेगाना वा पासपोर्ट नम्बर कुनै पनि सार्वजनिक वेबसाइटमा नराख्नुहोस्।',
+        faqTitle: 'तपाईंको अधिकार बुझ्नुहोस्',
+        faqSub: 'मेरील्याण्डमा अध्यागमन सुरक्षा, गोपनीयता, पुलिस र बासस्थानबारे स्पष्ट र इमानदार उत्तरहरू।',
+        footerBrand: 'आशा मेरील्याण्ड / Asha Maryland — निःशुल्क र गोप्य सामुदायिक सहयोग केन्द्र',
+        lastVerified: 'अन्तिम प्रमाणित: डिसेम्बर २०२६',
+        mobCall: '२४/७ कल',
+        mobText: 'टेक्स्ट / च्याट',
+        areas: {
+          'All': 'सबै क्षेत्र',
+          'Baltimore County': 'बाल्टिमोर काउन्टी',
+          'Baltimore City / Statewide': 'बाल्टिमोर सिटी / राज्यव्यापी',
+          'Nepali / API Specific': 'नेपाली / API विशेष',
+        },
+        services: {
+          'All': 'सबै सेवा',
+          'Hotline': 'हटलाइन',
+          'Shelter': 'आश्रय',
+          'Legal / Immigration': 'कानुनी / अध्यागमन',
+          'Community': 'समुदाय',
+        },
+      },
+    };
+
+    const resources = [
+      {
+        name: { en: 'Baltimore County IPV Helpline', ne: 'बाल्टिमोर काउन्टी IPV हेल्पलाइन' },
+        area: 'Baltimore County',
+        services: ['Hotline', 'Shelter'],
+        location: { en: 'Baltimore County', ne: 'बाल्टिमोर काउन्टी' },
+        description: {
+          en: '24/7 confidential intimate partner violence helpline providing crisis support and local safety planning.',
+          ne: 'संकट सहयोग र स्थानीय सुरक्षा योजनाका लागि २४/७ गोप्य घरेलु हिंसा हेल्पलाइन।',
+        },
+        contacts: [
+          { type: 'tel', value: '4108286390', label: '410-828-6390', text: { en: 'Call 24/7', ne: '२४/७ कल' } },
+        ],
+      },
+      {
+        name: { en: 'TurnAround, Inc.', ne: 'टर्नअराउन्ड (TurnAround, Inc.)' },
+        area: 'Baltimore County',
+        services: ['Hotline', 'Shelter', 'Legal / Immigration'],
+        location: { en: 'Towson • Baltimore County', ne: 'टाउसन • बाल्टिमोर काउन्टी' },
+        description: {
+          en: 'Shelter referrals, trauma counseling, and legal advocacy for survivors across Baltimore County.',
+          ne: 'बाल्टिमोर काउन्टीभरि आश्रय सिफारिस, परामर्श र कानुनी वकालत सेवा।',
+        },
+        contacts: [
+          { type: 'tel', value: '4432790379', label: '443-279-0379', text: { en: '24/7', ne: '२४/७' } },
+          { type: 'sms', value: '4104985956?body=HELP', label: '410-498-5956', text: { en: 'Text', ne: 'टेक्स्ट' } },
+          { type: 'tel', value: '4103778111', label: '410-377-8111', text: { en: 'Office', ne: 'अफिस' } },
+        ],
+      },
+      {
+        name: { en: 'Family Crisis Center of Baltimore County', ne: 'फ्यामिली क्राइसिस सेन्टर अफ बाल्टिमोर काउन्टी' },
+        area: 'Baltimore County',
+        services: ['Hotline', 'Shelter'],
+        location: { en: 'Dundalk • Baltimore County', ne: 'डन्डल्क • बाल्टिमोर काउन्टी' },
+        description: {
+          en: 'Emergency safe shelter and crisis support serving Southeast Baltimore County families.',
+          ne: 'दक्षिण-पूर्वी बाल्टिमोर काउन्टीका परिवारहरूका लागि आकस्मिक सुरक्षित आश्रय र संकट सहयोग।',
+        },
+        contacts: [
+          { type: 'tel', value: '4102854357', label: '410-285-4357', text: { en: 'Call', ne: 'कल गर्नुहोस्' } },
+        ],
+      },
+      {
+        name: { en: 'House of Ruth Maryland', ne: 'हाउस अफ रूथ मेरील्याण्ड' },
+        area: 'Baltimore City / Statewide',
+        services: ['Hotline', 'Shelter', 'Legal / Immigration'],
+        location: { en: 'Baltimore City & Statewide', ne: 'बाल्टिमोर सिटी र राज्यव्यापी' },
+        description: {
+          en: '24/7 hotline, emergency shelter, and free legal clinic for protective orders and safety across Maryland.',
+          ne: 'मेरील्याण्डभरि सुरक्षा आदेश, आश्रय र निःशुल्क कानुनी क्लिनिकसहितको २४/७ हटलाइन।',
+        },
+        contacts: [
+          { type: 'tel', value: '4108897884', label: '410-889-7884', text: { en: '24/7', ne: '२४/७' } },
+          { type: 'tel', value: '18888807884', label: '1-888-880-7884', text: { en: 'Legal', ne: 'कानुनी' } },
+        ],
+      },
+      {
+        name: { en: "Women's Law Center (MEDOVI)", ne: "वुमेन्स ल सेन्टर (MEDOVI)" },
+        area: 'Baltimore City / Statewide',
+        services: ['Legal / Immigration'],
+        location: { en: 'Statewide Maryland', ne: 'मेरील्याण्ड राज्यव्यापी' },
+        description: {
+          en: 'Multi-Ethnic Domestic Violence Project specializing in VAWA, U-Visa, T-Visa, and asylum legal help.',
+          ne: 'VAWA, U-Visa, T-Visa र शरणार्थी (asylum) सम्बन्धी विशेष अध्यागमन कानुनी सहायता।',
+        },
+        contacts: [
+          { type: 'tel', value: '4436991001', label: '443-699-1001', text: { en: 'Call', ne: 'कल गर्नुहोस्' } },
+        ],
+      },
+      {
+        name: { en: 'API Domestic Violence Resource Project (DVRP)', ne: 'API घरेलु हिंसा स्रोत परियोजना (DVRP)' },
+        area: 'Nepali / API Specific',
+        services: ['Hotline', 'Community'],
+        location: { en: 'DMV / Statewide • 20+ Languages', ne: 'राज्यव्यापी • २०+ भाषाहरू' },
+        description: {
+          en: 'Culturally specific, confidential support and advocacy in over 20 Asian and Pacific Islander languages.',
+          ne: '२० भन्दा बढी एसियाली तथा प्यासिफिक आइल्यान्डर भाषाहरूमा गोप्य र सांस्कृतिक रूपमा संवेदनशील सहयोग।',
+        },
+        contacts: [
+          { type: 'tel', value: '2028332233', label: '202-833-2233', text: { en: 'Call', ne: 'कल गर्नुहोस्' } },
+        ],
+      },
+      {
+        name: { en: 'Baltimore Association of Nepalese in America (BANA)', ne: 'बाल्टिमोर एसोसिएसन अफ नेप्लिज इन अमेरिका (BANA)' },
+        area: 'Nepali / API Specific',
+        services: ['Community'],
+        location: { en: 'Parkville • Baltimore County', ne: 'पार्कभिल • बाल्टिमोर काउन्टी' },
+        description: {
+          en: 'Local Nepali community help desk offering navigation and warm referrals to trusted services.',
+          ne: 'स्थानीय नेपाली सामुदायिक सहायता डेस्क र विश्वासिला सेवाहरूमा सिफारिस (referral)।',
+        },
+        contacts: [
+          { type: 'tel', value: '4438410109', label: '443-841-0109', text: { en: 'Help Desk', ne: 'हेल्प डेस्क' } },
+        ],
+      },
+      {
+        name: { en: 'National Domestic Violence Hotline', ne: 'राष्ट्रिय घरेलु हिंसा हटलाइन' },
+        area: 'Baltimore City / Statewide',
+        services: ['Hotline'],
+        location: { en: 'Nationwide • 24/7 Interpreters', ne: 'देशव्यापी • २४/७ दोभाषे' },
+        description: {
+          en: 'Free, confidential 24/7 call and text support with interpreters in 200+ languages.',
+          ne: '२०० भन्दा बढी भाषाहरूमा दोभाषे सुविधासहित २४/७ निःशुल्क, गोप्य कल र टेक्स्ट सहयोग।',
+        },
+        contacts: [
+          { type: 'tel', value: '18007997233', label: '1-800-799-7233', text: { en: 'Call 24/7', ne: '२४/७ कल' } },
+          { type: 'sms', value: '88788?body=START', label: '88788', text: { en: 'Text START', ne: 'START टेक्स्ट' } },
+        ],
+      },
+    ];
+
+    const faqs = [
+      {
+        q: {
+          en: 'Does calling for help affect my visa or green card?',
+          ne: 'सहयोगका लागि कल गर्दा मेरो भिसा वा ग्रिन कार्डमा असर पर्छ?',
+        },
+        a: {
+          en: 'No. Reaching out to a domestic violence hotline, counselor, or shelter will not hurt your immigration status. Specialized programs like MEDOVI can also explain protections such as VAWA self-petitions, U-Visas, and T-Visas.',
+          ne: 'पर्दैन। घरेलु हिंसा हटलाइन, परामर्शदाता वा आश्रयमा सम्पर्क गर्दा तपाईंको अध्यागमन स्थितिमा नकारात्मक असर पर्दैन। MEDOVI जस्ता संस्थाले VAWA, U-Visa र T-Visa जस्ता कानुनी सुरक्षाबारे जानकारी दिन सक्छन्।',
+        },
+      },
+      {
+        q: {
+          en: 'Is my information truly confidential?',
+          ne: 'के मेरो जानकारी साँच्चै गोप्य रहन्छ?',
+        },
+        a: {
+          en: 'Yes. Domestic violence agencies and hotlines are legally required to keep your name and story confidential. They will not notify your spouse, family, or community without your consent.',
+          ne: 'हो। घरेलु हिंसा सहयोग संस्था र हटलाइनहरू तपाईंको नाम र विवरण गोप्य राख्न कानुनी रूपमा बाध्य छन्। तपाईंको अनुमति बिना उनीहरूले जीवनसाथी, परिवार वा समुदायलाई जानकारी दिँदैनन्।',
+        },
+      },
+      {
+        q: {
+          en: 'Will calling the police automatically lead to deportation?',
+          ne: 'पुलिसलाई कल गर्दा तुरुन्त डिपोर्ट (देश निकाला) हुन्छ?',
+        },
+        a: {
+          en: 'No. Local police in Baltimore County respond to keep people physically safe in an emergency. If you are worried about immigration questions, you can speak confidentially with a free legal advocate first at MEDOVI (443-699-1001) or House of Ruth (1-888-880-7884).',
+          ne: 'हुँदैन। बाल्टिमोर काउन्टीका स्थानीय पुलिस आपत्कालीन अवस्थामा शारीरिक सुरक्षा दिन आउँछन्। अध्यागमन सम्बन्धी चिन्ता छ भने पहिले MEDOVI (443-699-1001) वा House of Ruth (1-888-880-7884) का कानुनी वकिलसँग गोप्य रूपमा कुरा गर्न सक्नुहुन्छ।',
+        },
+      },
+      {
+        q: {
+          en: 'What about my children and housing rights in Maryland?',
+          ne: 'मेरील्याण्डमा मेरा बालबालिका र बासस्थानको अधिकार के हुन्छ?',
+        },
+        a: {
+          en: 'You can request a Protective Order in Maryland to help keep you and your children safe at home. Emergency shelters also welcome parents and children together.',
+          ne: 'मेरील्याण्डमा तपाईं र बालबालिकालाई घरमै सुरक्षित राख्न सुरक्षा आदेश (Protective Order) लिन सकिन्छ। आकस्मिक आश्रयहरूले आमाबाबु र बालबालिकालाई सँगै राख्ने व्यवस्था गर्छन्।',
+        },
+      },
+    ];
+
+    // State: Language preference stored in sessionStorage ONLY (no localStorage / cookies)
+    let currentLang = sessionStorage.getItem('asha_lang') || 'en';
+    let selectedArea = 'All';
+    let selectedService = 'All';
+    let searchQuery = '';
+    let lastEscTime = 0;
+
+    // Quick Exit (replaces history state & swaps immediately to neutral weather screen)
+    function triggerQuickExit() {
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('decoy-screen').classList.remove('hidden');
+      document.title = 'Maryland Weather & Local Forecast';
+      try {
+        window.history.replaceState(null, 'Maryland Weather & Local Forecast', '#weather');
+      } catch (e) {
+        // Ignore history restriction in sandboxed iframes
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function restoreApp() {
+      document.getElementById('decoy-screen').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+      document.title = 'Maryland Local Guide & Community Resources';
+    }
+
+    document.getElementById('quick-exit-btn').addEventListener('click', triggerQuickExit);
+    document.getElementById('mobile-quick-exit-btn').addEventListener('click', triggerQuickExit);
+    document.getElementById('restore-btn').addEventListener('click', restoreApp);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const now = Date.now();
+        if (now - lastEscTime < 600) {
+          triggerQuickExit();
+          lastEscTime = 0;
+        } else {
+          lastEscTime = now;
+        }
+      }
+    });
+
+    // Safety Tips Drawer
+    const tipsToggle = document.getElementById('safety-tips-toggle');
+    const tipsDrawer = document.getElementById('safety-tips-drawer');
+    tipsToggle.addEventListener('click', () => {
+      const isHidden = tipsDrawer.classList.toggle('hidden');
+      tipsToggle.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // Render Dropdowns
+    function renderDropdowns() {
+      const t = i18n[currentLang];
+      const areaSelect = document.getElementById('area-select');
+      const serviceSelect = document.getElementById('service-select');
+
+      areaSelect.innerHTML = Object.keys(t.areas)
+        .map((key) => `<option value="${key}" ${selectedArea === key ? 'selected' : ''}>${t.areas[key]}</option>`)
+        .join('');
+
+      serviceSelect.innerHTML = Object.keys(t.services)
+        .map((key) => `<option value="${key}" ${selectedService === key ? 'selected' : ''}>${t.services[key]}</option>`)
+        .join('');
+    }
+
+    // Render Resource Cards
+    function renderResources() {
+      const t = i18n[currentLang];
+      const grid = document.getElementById('resource-grid');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = resources.filter((r) => {
+        const matchArea = selectedArea === 'All' || r.area === selectedArea;
+        const matchService = selectedService === 'All' || r.services.includes(selectedService);
+        const haystack = [
+          r.name.en, r.name.ne,
+          r.location.en, r.location.ne,
+          r.description.en, r.description.ne,
+          ...r.contacts.map((c) => c.label),
+        ].join(' ').toLowerCase();
+        const matchQuery = !q || haystack.includes(q);
+        return matchArea && matchService && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 rounded-2xl border border-dashed border-sage-200 bg-white p-10 text-center text-sm text-slate-600">
+            ${t.noResults}
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((r) => {
+        const buttons = r.contacts.map((c, idx) => {
+          const href = `${c.type}:${c.value}`;
+          const isPrimary = idx === 0;
+          return `
+            <a href="${href}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${
+              isPrimary
+                ? 'bg-sage-600 hover:bg-sage-700 text-white'
+                : 'bg-white border border-sage-200 hover:bg-sage-50 text-sage-800'
+            }">
+              <span>${c.text[currentLang]}:</span>
+              <span>${c.label}</span>
+            </a>
+          `;
+        }).join('');
+
+        return `
+          <article class="rounded-2xl bg-white border border-sage-200/80 shadow-sm p-6 flex flex-col justify-between gap-4 hover:border-sage-600/40 transition">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-sage-700">${r.location[currentLang]}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-[11px] font-semibold">
+                  ${t.freeConfidential}
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-charcoal leading-snug">${r.name[currentLang]}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">${r.description[currentLang]}</p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-sage-100">
+              ${buttons}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Render FAQs
+    function renderFaqs() {
+      const container = document.getElementById('faq-container');
+      container.innerHTML = faqs.map((item, idx) => `
+        <div class="rounded-2xl bg-white border border-sage-200/80 shadow-sm overflow-hidden">
+          <button
+            type="button"
+            class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-sage-50/60 transition"
+            aria-expanded="${idx === 0 ? 'true' : 'false'}"
+            aria-controls="faq-panel-${idx}"
+          >
+            <span class="font-semibold text-charcoal text-sm sm:text-base">${item.q[currentLang]}</span>
+            <svg class="faq-icon w-5 h-5 text-sage-600 shrink-0 transition-transform duration-200 ${idx === 0 ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="faq-panel-${idx}" class="${idx === 0 ? '' : 'hidden'} px-5 pb-5 pt-3 text-sm text-slate-600 leading-relaxed border-t border-sage-100">
+            ${item.a[currentLang]}
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.faq-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const panel = document.getElementById(btn.getAttribute('aria-controls'));
+          const icon = btn.querySelector('.faq-icon');
+          const isOpen = !panel.classList.contains('hidden');
+          panel.classList.toggle('hidden', isOpen);
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          icon.classList.toggle('rotate-180', !isOpen);
+        });
+      });
+    }
+
+    // Apply Language
+    function applyLanguage() {
+      const t = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      document.body.classList.toggle('lang-ne', currentLang === 'ne');
+      document.getElementById('lang-toggle').textContent = currentLang === 'en' ? 'नेपाली' : 'English';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) {
+          if (key === 'danger911') {
+            el.innerHTML = t[key];
+          } else {
+            el.textContent = t[key];
+          }
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (t[key]) el.placeholder = t[key];
+      });
+
+      renderDropdowns();
+      renderResources();
+      renderFaqs();
+    }
+
+    // Events
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'ne' : 'en';
+      sessionStorage.setItem('asha_lang', currentLang);
+      applyLanguage();
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderResources();
+    });
+
+    document.getElementById('area-select').addEventListener('change', (e) => {
+      selectedArea = e.target.value;
+      renderResources();
+    });
+
+    document.getElementById('service-select').addEventListener('change', (e) => {
+      selectedService = e.target.value;
+      renderResources();
+    });
+
+    // Init
+    applyLanguage();
+  </script>
+</body>
+</html>
